@@ -13,7 +13,8 @@ export const commentSchema = new mongoose.Schema({
   comment: requiredText,
 }, { collection: 'comments', versionKey: false });
 
-commentSchema.index({ postId: 1, _id: 1 });
+// Keep the lab compatible with Railway Trial's small MongoDB volume.
+// No secondary index is needed for the small comment dataset.
 
 export const Post = mongoose.model('Post', postSchema);
 export const Comment = mongoose.model('Comment', commentSchema);
